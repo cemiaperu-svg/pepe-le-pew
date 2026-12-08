@@ -64,11 +64,11 @@ a{color:inherit}
 @media(min-width:760px){.facts div{border-top:0;padding:26px 24px 26px 0}}
 </style>
 <section class="hero" id="inicio">
-  <img src="img/hero.jpg" alt="Frascos de Chanel Chance Eau Tendre, Givenchy Irresistible y YSL Libre Intense sobre mármol">
+  <img src="img/hero.jpg" alt="Frascos de Chanel Chance Eau Tendre, Givenchy Irresistible y YSL Libre sobre mármol">
   <div class="wrap">
     <h1>Perfumes originales de diseñador, a precio de maison privada</h1>
-    <p>Frascos 100% originales sin caja: pagas la fragancia, no el empaque. Hasta 50% menos que el precio de tienda por departamento.</p>
-    <div class="cta"><a class="btn solid" href="#mujer">Ver para ella</a><a class="btn ghost" href="#hombre">Ver para él</a></div>
+    <p>Frascos 100% originales, con y sin caja: sin caja pagas la fragancia, no el empaque. Hasta 55% menos que el precio de tienda por departamento.</p>
+    <div class="cta"><a class="btn her" href="#mujer">Ver para ella</a><a class="btn him" href="#hombre">Ver para él</a></div>
   </div>
 </section>
 <section class="facts"><div class="wrap">
@@ -108,6 +108,24 @@ a{color:inherit}
 .add[disabled]{background:none;color:var(--mute);border-color:var(--line);cursor:default}
 .add:focus-visible,.cartbtn:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .stock{font-size:13px;color:var(--mute)}
+#hombre{--acc:#8fb8ff;--accink:#0c1a30}
+#mujer{--acc:#f4a7c6;--accink:#2c0f1c}
+.add{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.add:active{transform:scale(.97);filter:brightness(.9)}
+.off{background:var(--acc);color:var(--accink)}
+.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.pers{display:grid;gap:6px;font-size:14px;background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:12px;padding:10px 12px}
+.pers p{margin:0}
+.pers strong{display:block;color:var(--acc);font-weight:500;font-size:13px}
+.fam b{font-weight:500;color:var(--ink)}
+.card.sold .ph img{filter:grayscale(.55) brightness(.6)}
+.soldtag{position:absolute;inset:auto 0 42% 0;margin:auto;width:max-content;background:rgba(11,10,10,.82);border:1px solid var(--acc);color:var(--ink);font-family:Marcellus,serif;font-size:22px;padding:6px 20px;border-radius:999px}
+.soldp{font-size:24px;color:var(--mute)}
+.btn.him{background:#8fb8ff;border-color:#8fb8ff;color:#0c1a30}
+.btn.her{background:#f4a7c6;border-color:#f4a7c6;color:#2c0f1c}
+.btn.him:active,.btn.her:active{filter:brightness(.9)}
+.pdf{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#161212;color:#f3eee7;text-decoration:none;font-weight:500;margin-top:6px}
+
 </style>
 <section class="cat wrap" id="hombre">
   <header><div><h2>Para él</h2><p>Amaderados, especiados y frescos de las casas más buscadas.</p></div></header>
@@ -137,10 +155,11 @@ tr.grp td{background:#e9e2d9;font-family:Marcellus,serif;font-size:18px}
   <h2>Lista de precios: compara antes de comprar</h2>
   <p class="lead">Nuestro precio frente al precio del mismo perfume nuevo en tiendas por departamento de Lima.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Perfume</th><th class="hide-s">Casa</th><th class="n">Pepe le Pew</th><th class="n">En tienda</th><th class="n">Ahorras</th></tr></thead>
+    <thead><tr><th>Perfume</th><th class="hide-s">Casa</th><th>Presentación</th><th class="n">Pepe le Pew</th><th class="n">En tienda</th><th class="n">Ahorras</th></tr></thead>
     <tbody id="ptable"></tbody>
   </table></div>
-  <p class="src">Precios de tienda de referencia: Falabella, Ripley y Versace Perú, consultados en diciembre de 2026; pueden variar por tamaño y promociones. Stock limitado: una o dos unidades por fragancia.</p>
+  <p class="src">Precios de tienda de referencia: Falabella, Ripley y Versace Perú, consultados en diciembre de 2026, mismo tamaño, nuevo y con caja; pueden variar por tamaño y promociones. Stock limitado: una o dos unidades por fragancia.</p>
+  <p><a class="pdf" href="lista-de-precios.pdf">Descargar lista de precios (PDF)</a></p>
 </div></section>
 
 <style>
@@ -164,7 +183,7 @@ footer img{height:64px;width:auto}
 </section>
 <footer><div class="wrap">
   <img src="img/logo.png" alt="Pepe le Pew Maison de Parfum">
-  <div>WhatsApp: <span class="nw" id="waText"></span> <span>(número de ejemplo)</span><br>Perfumes originales sin caja · Lima, Perú</div>
+  <div>WhatsApp: <a class="nw" id="waText" href="https://wa.me/51941987041"></a><br>Perfumes originales de diseñador · Lima, Perú</div>
 </div></footer>
 
 <style>
@@ -200,33 +219,32 @@ footer img{height:64px;width:auto}
 
 <script>
 {
-const WA='51999999999';
+const WA='51941987041';
 const P=[
- {id:'armani-code',g:'hombre',img:'armani-code',house:'Giorgio Armani',name:'Armani Code',conc:'Eau de Toilette',fam:'Oriental especiado',top:'Bergamota, limón',mid:'Anís estrellado, flor de olivo',base:'Haba tonka, guayaco, cuero',ideal:'Noches y citas',price:279,shop:499,stock:1,tag:'Sin caja'},
- {id:'gentleman',g:'hombre',img:'gentleman',house:'Givenchy',name:'Gentleman Boisée',conc:'Eau de Parfum',fam:'Amaderado gourmand',top:'Pimienta negra, cilantro',mid:'Cacao, iris',base:'Sándalo, madera quemada',ideal:'Oficina y noche, otoño-invierno',price:279,shop:619,stock:1,tag:'Sin caja'},
- {id:'polo-red',g:'hombre',img:'polo-red',house:'Ralph Lauren',name:'Polo Red',conc:'Fragancia masculina',fam:'Amaderado especiado',top:'Arándano rojo, toronja, limón',mid:'Azafrán, salvia',base:'Café, madera roja, ámbar',ideal:'Salidas, clima fresco',price:309,shop:479,stock:1,tag:'Sin caja'},
- {id:'valentino',g:'hombre',img:null,house:'Valentino',name:'Born in Roma Uomo',conc:'Eau de Toilette · 50 ml',fam:'Aromático amaderado',top:'Notas minerales',mid:'Salvia',base:'Vetiver ahumado',ideal:'Diario, elegante',price:299,shop:439,stock:1,tag:'Sin caja'},
- {id:'eros',g:'hombre',img:null,house:'Versace',name:'Eros',conc:'Eau de Toilette · 50 ml',fam:'Aromático fougère',top:'Menta, manzana verde, limón',mid:'Haba tonka, geranio, ambroxan',base:'Vainilla, cedro, vetiver',ideal:'Fiesta y noche',price:249,shop:390,stock:1,tag:'Sin caja'},
- {id:'hugo',g:'hombre',img:'hugo',house:'Hugo Boss',name:'Hugo Jeans',conc:'Eau de Toilette',fam:'Fresco aromático',top:null,ideal:'Uso diario, casual',price:289,shop:null,stock:1,tag:'Sin caja'},
- {id:'libre',g:'mujer',img:'libre-intense',house:'Yves Saint Laurent',name:'Libre Intense',conc:'Eau de Parfum Intense',fam:'Oriental floral',top:'Lavanda, mandarina',mid:'Orquídea, azahar, jazmín',base:'Vainilla de Madagascar, haba tonka, ámbar gris',ideal:'Noche, firma personal',price:429,shop:679,stock:1,tag:'Con caja'},
- {id:'chance-tendre',g:'mujer',img:'chance-tendre',house:'Chanel',name:'Chance Eau Tendre',conc:'Fragancia femenina',fam:'Floral frutal',top:'Membrillo, toronja',mid:'Jacinto, jazmín',base:'Almizcle blanco, cedro',ideal:'Día, delicado',price:359,shop:599,stock:1,tag:'Sin caja'},
- {id:'chance',g:'mujer',img:'chance',house:'Chanel',name:'Chance',conc:'Fragancia femenina',fam:'Floral chipre',top:'Pimienta rosa',mid:'Jazmín',base:'Pachulí, almizcle blanco, vainilla',ideal:'Día y noche',price:359,shop:599,stock:1,tag:'Sin caja'},
- {id:'burberry',g:'mujer',img:'burberry-her',house:'Burberry',name:'Her',conc:'Eau de Parfum',fam:'Frutal gourmand',top:'Fresa, frambuesa, mora',mid:'Violeta, jazmín',base:'Almizcle, vainilla, ámbar',ideal:'Diario, juvenil',price:349,shop:629,stock:1,tag:'Sin caja'},
- {id:'irr-p',g:'mujer',img:'irresistible-purpura',house:'Givenchy',name:'Irresistible',conc:'Eau de Parfum',fam:'Floral amaderado',top:'Pera, hibisco',mid:'Rosa',base:'Cedro de Virginia, almizcle',ideal:'Día, romántico',price:339,shop:529,stock:1,tag:'Sin caja'},
- {id:'irr-r',g:'mujer',img:'irresistible-rosa',house:'Givenchy',name:'Irresistible',conc:'Eau de Parfum',fam:'Floral amaderado',top:'Pera, hibisco',mid:'Rosa',base:'Cedro de Virginia, almizcle',ideal:'Día, romántico',price:329,shop:529,stock:1,tag:'Sin caja'},
- {id:'yellow',g:'mujer',img:'yellow-diamond',house:'Versace',name:'Yellow Diamond',conc:'Eau de Toilette',fam:'Floral frutal',top:'Limón, bergamota, pera',mid:'Azahar, nenúfar, fresia, mimosa',base:'Ámbar, almizcle, guayaco',ideal:'Día, verano',price:339,shop:529,stock:2,tag:'Con caja'},
- {id:'212',g:'mujer',img:'212-vip-rose',house:'Carolina Herrera',name:'212 VIP Rosé',conc:'Eau de Parfum',fam:'Floral frutal',top:'Champagne rosé',mid:'Flor de durazno, rosa',base:'Almizcle blanco, maderas',ideal:'Fiestas y celebraciones',price:319,shop:549,stock:1,tag:'Sin caja'}
+ {id:'polo-red',g:'hombre',img:'polo-red',house:'Ralph Lauren',name:'Polo Red Parfum',conc:'Parfum',ml:125,caja:false,fam:'Amaderado especiado',top:'Toronja roja, cítricos',mid:'Especias cálidas',base:'Maderas, ámbar',pers:'Seguro, competitivo y con energía. Proyecta liderazgo sin decir una palabra.',when:'Noches de salida, citas y reuniones sociales; rinde mejor en clima fresco.',price:339,shop:609,stock:1},
+ {id:'armani-code',g:'hombre',img:'armani-code',house:'Giorgio Armani',name:'Armani Code',conc:'Eau de Toilette',ml:75,caja:false,fam:'Oriental especiado',top:'Bergamota, limón',mid:'Anís estrellado, flor de olivo',base:'Haba tonka, guayaco, cuero',pers:'Seductor, elegante y misterioso. El hombre que no necesita levantar la voz.',when:'Cenas, citas y noches especiales; ideal en otoño e invierno.',price:279,shop:499,stock:1},
+ {id:'gentleman',g:'hombre',img:'gentleman',house:'Givenchy',name:'Gentleman Boisée',conc:'Eau de Parfum',ml:100,caja:false,fam:'Amaderado gourmand',top:'Pimienta negra, cilantro',mid:'Cacao, iris',base:'Sándalo, madera quemada',pers:'Refinado, cálido y sofisticado. Un caballero moderno con un toque goloso.',when:'Oficina, eventos formales y noches frías.',price:279,shop:619,stock:1},
+ {id:'valentino',g:'hombre',img:'valentino',house:'Valentino',name:'Born in Roma Uomo Intense',conc:'Eau de Parfum Intense',ml:50,caja:false,fam:'Oriental amaderado',top:null,pers:'Rebelde con estilo, magnético y nocturno.',when:'Noches y eventos donde quieres dejar huella.',price:0,shop:null,stock:0,sold:true},
+ {id:'hugo-jeans',g:'hombre',img:'hugo-jeans',house:'Hugo Boss',name:'Hugo Jeans',conc:'Eau de Toilette',ml:125,caja:false,fam:'Fresco aromático',top:null,pers:'Relajado, urbano y auténtico.',when:'Día a día, planes casuales y fines de semana.',price:0,shop:null,stock:0,sold:true},
+ {id:'212',g:'hombre',img:'212',house:'Carolina Herrera',name:'212',conc:'Eau de Toilette',ml:100,caja:false,fam:'Fresco amaderado',top:null,pers:'Joven, libre y cosmopolita.',when:'Salidas con amigos, fiestas y vida de ciudad.',price:0,shop:null,stock:0,sold:true},
+ {id:'irr-nectar',g:'mujer',img:'irresistible-nectar',house:'Givenchy',name:'Irresistible Nectar',conc:'Eau de Parfum',ml:80,caja:true,fam:'Floral gourmand',top:'Rosa glaseada',mid:'Crema de pistacho',base:'Madera de vainilla',pers:'Alegre, espontánea y golosa. Femenina con espíritu libre.',when:'Brunch, salidas de tarde, citas y celebraciones.',price:359,shop:619,stock:1},
+ {id:'libre',g:'mujer',img:'libre',house:'Yves Saint Laurent',name:'Libre',conc:'Eau de Parfum',ml:90,caja:true,fam:'Floral fougère',top:'Lavanda, mandarina',mid:'Azahar, jazmín',base:'Vainilla de Madagascar, almizcle, ámbar gris',pers:'Libre, segura y poderosa. Elegancia con carácter propio.',when:'Oficina, reuniones importantes y noches especiales; todo el año.',price:429,shop:639,stock:1},
+ {id:'bright',g:'mujer',img:'bright-crystal',house:'Versace',name:'Bright Crystal',conc:'Eau de Toilette',ml:90,caja:true,fam:'Floral frutal',top:'Yuzu, granada',mid:'Peonía, magnolia, flor de loto',base:'Almizcle, ámbar, caoba',pers:'Fresca, luminosa y femenina. Delicada, pero no pasa desapercibida.',when:'Día, oficina y climas cálidos; perfecto para verano.',price:339,shop:529,stock:2},
+ {id:'burberry',g:'mujer',img:'burberry-her',house:'Burberry',name:'Her',conc:'Eau de Parfum',ml:100,caja:false,fam:'Frutal gourmand',top:'Fresa, frambuesa, mora',mid:'Violeta, jazmín',base:'Almizcle, vainilla, ámbar',pers:'Juvenil, urbana y divertida. Dulce, con actitud londinense.',when:'Día a día, universidad y salidas con amigas; primavera y verano.',price:349,shop:629,stock:1},
+ {id:'chance-tendre',g:'mujer',img:'chance-tendre',house:'Chanel',name:'Chance Eau Tendre',conc:'Fragancia femenina',ml:100,caja:false,fam:'Floral frutal',top:'Pomelo, membrillo',mid:'Jazmín',base:'Almizcles blancos',pers:'Tierna, romántica y dulce. Feminidad suave que envuelve.',when:'Día, oficina y citas de tarde; primavera y verano.',price:359,shop:599,stock:1},
+ {id:'chance',g:'mujer',img:'chance',house:'Chanel',name:'Chance',conc:'Fragancia femenina',ml:100,caja:false,fam:'Floral',top:'Pimienta rosa',mid:'Jazmín',base:'Pachulí, almizcles blancos, vainilla',pers:'Optimista, audaz e impredecible. Para la que crea su propia suerte.',when:'De día y de noche, todo el año; ideal para eventos sociales.',price:359,shop:599,stock:1},
+ {id:'irr',g:'mujer',img:'irresistible-rosa',house:'Givenchy',name:'Irresistible',conc:'Eau de Parfum',ml:80,caja:false,fam:'Floral amaderado',top:'Pera',mid:'Rosa',base:'Cedro de Virginia, almizcle',pers:'Romántica, luminosa y alegre. Coqueta sin esfuerzo.',when:'Día, citas y reuniones; primavera.',price:329,shop:629,stock:1}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const off=p=>p.shop?Math.round((1-p.price/p.shop)*100):0;
 const bottle=p=>`<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.house+' '+p.name)}"><defs><linearGradient id="gl${p.id}" x1="0" x2="1"><stop offset="0" stop-color="#2b2523"/><stop offset=".55" stop-color="#4a3f3b"/><stop offset="1" stop-color="#231e1d"/></linearGradient><radialGradient id="sp${p.id}" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#3a3130"/><stop offset="1" stop-color="#151213"/></radialGradient></defs><rect width="320" height="400" fill="url(#sp${p.id})"/><ellipse cx="160" cy="330" rx="96" ry="12" fill="#000" opacity=".5"/><rect x="138" y="70" width="44" height="46" rx="6" fill="#d8c3b9"/><rect x="146" y="114" width="28" height="16" fill="#8a7a72"/><rect x="92" y="128" width="136" height="200" rx="18" fill="url(#gl${p.id})" stroke="#6a5c56"/><rect x="104" y="140" width="10" height="176" rx="5" fill="#fff" opacity=".12"/><text x="160" y="222" text-anchor="middle" fill="#f3eee7" font-family="Marcellus,serif" font-size="18">${esc(p.house.toUpperCase())}</text><text x="160" y="248" text-anchor="middle" fill="#e7b7aa" font-family="Jost,sans-serif" font-size="14">${esc(p.name)}</text></svg>`;
-const card=p=>`<article class="card"><div class="ph">${p.img?`<img src="img/${p.img}.jpg" alt="${esc(p.house+' '+p.name)}">`:bottle(p)}<span class="tag">${esc(p.tag)}</span>${p.shop?`<span class="off">-${off(p)}%</span>`:''}</div>
-<div class="body"><span class="house">${esc(p.house)}</span><h3>${esc(p.name)}</h3><div class="fam">${esc(p.conc)} · ${esc(p.fam)}</div>
+const card=p=>`<article class="card${p.sold?' sold':''}"><div class="ph"><img src="img/${p.img}.jpg" alt="${esc(p.house+' '+p.name)}"><span class="tag">${p.caja?'Con caja':'Sin caja'}</span>${p.sold?'<span class="soldtag">Vendido</span>':(p.shop?`<span class="off">-${off(p)}%</span>`:'')}</div>
+<div class="body"><span class="house">${esc(p.house)}</span><h3>${esc(p.name)}</h3><div class="fam">${esc(p.conc)} · <b class="nw">${p.ml} ml</b> · ${esc(p.fam)}</div>
 ${p.top?`<dl class="notes"><div><dt>Salida</dt><dd>${esc(p.top)}</dd></div><div><dt>Corazón</dt><dd>${esc(p.mid)}</dd></div><div><dt>Fondo</dt><dd>${esc(p.base)}</dd></div></dl>`:''}
-<div class="ideal">Ideal para: ${esc(p.ideal)}</div>
-<div class="buy"><div><span class="price nw">S/ ${p.price}</span>${p.shop?`<span class="was">En tienda <s class="nw">S/ ${p.shop}</s></span>`:'<span class="was">Precio especial</span>'}<span class="stock">${p.stock>1?p.stock+' unidades':'Última unidad'}</span></div><button class="add" data-id="${p.id}">Agregar</button></div></div></article>`;
-['hombre','mujer'].forEach(g=>{document.getElementById('g-'+g).innerHTML=P.filter(p=>p.g===g).map(card).join('')});
-document.getElementById('ptable').innerHTML=[['hombre','Para él'],['mujer','Para ella']].map(([g,t])=>`<tr class="grp"><td colspan="5">${t}</td></tr>`+P.filter(p=>p.g===g).map(p=>`<tr><td>${esc(p.name)}<span class="hide-s" style="color:#5a524c"> · ${esc(p.tag.toLowerCase())}</span></td><td class="hide-s">${esc(p.house)}</td><td class="n us">S/ ${p.price}</td><td class="n">${p.shop?'S/ '+p.shop:'—'}</td><td class="n sv">${p.shop?'S/ '+(p.shop-p.price)+' ('+off(p)+'%)':'—'}</td></tr>`).join('')).join('');
+<div class="pers"><p><strong>Personalidad</strong>${esc(p.pers)}</p><p><strong>Cuándo usarlo</strong>${esc(p.when)}</p></div>
+${p.sold?'<div class="buy"><span class="price soldp">Vendido</span><span class="stock">Pregúntanos por uno similar</span></div>':`<div class="buy"><div><span class="price nw">S/ ${p.price}</span>${p.shop?`<span class="was">En tienda <s class="nw">S/ ${p.shop}</s></span>`:''}<span class="stock">${p.stock>1?p.stock+' unidades':'Última unidad'}</span></div><button class="add" data-id="${p.id}">Agregar</button></div>`}</div></article>`;
+['hombre','mujer'].forEach(g=>{document.getElementById('g-'+g).innerHTML=P.filter(p=>p.g===g).sort((x,y)=>(x.sold?1:0)-(y.sold?1:0)).map(card).join('')});
+document.getElementById('ptable').innerHTML=[['hombre','Para él'],['mujer','Para ella']].map(([g,t])=>`<tr class="grp"><td colspan="6">${t}</td></tr>`+P.filter(p=>p.g===g&&!p.sold).map(p=>`<tr><td>${esc(p.name)}</td><td class="hide-s">${esc(p.house)}</td><td class="nw">${p.ml} ml · ${p.caja?'con caja':'sin caja'}</td><td class="n us">S/ ${p.price}</td><td class="n">${p.shop?'S/ '+p.shop:'—'}</td><td class="n sv">${p.shop?'S/ '+(p.shop-p.price)+' ('+off(p)+'%)':'—'}</td></tr>`).join('')).join('');
 document.getElementById('waText').textContent='+'+WA.slice(0,2)+' '+WA.slice(2,5)+' '+WA.slice(5,8)+' '+WA.slice(8);
 const cart={};
 const byId=id=>P.find(p=>p.id===id);
