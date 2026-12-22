@@ -26,4 +26,7 @@ Todo se edita en `index.html`, desde GitHub (botón del lápiz ✏️ → **Comm
 - `pers`: personalidad que transmite · `when`: cuándo usarlo
 - `sold:true`: lo muestra como **Vendido** (sin botón de compra)
 
+### Cambiar el video
+Está en la sección `id="video"` de `index.html`. Reemplaza `img/anuncio-gentleman.mp4` (video vertical) y `img/anuncio-gentleman.jpg` (portada) por archivos con el mismo nombre.
+
 La lista de precios en PDF es `lista-de-precios.pdf`: reemplázala subiendo un archivo nuevo con el mismo nombre.

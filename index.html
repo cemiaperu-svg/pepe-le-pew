@@ -98,6 +98,25 @@ a{color:inherit}
 </div></section>
 
 <style>
+.vid{padding-top:clamp(40px,6vw,80px);display:grid;gap:28px;align-items:center}
+.vid h2{font-size:clamp(32px,4vw,48px)}
+.vid p{color:#cfcfcf;max-width:34em;margin:14px 0 24px}
+.vid .cta{align-items:center}
+.vid .add[hidden]{display:none}
+.vid .add{min-height:48px;padding:0 24px}
+.vid video{width:100%;max-width:360px;aspect-ratio:9/16;background:#0d0d0e;border:1px solid var(--line);border-radius:4px;display:block;margin-inline:auto}
+@media(min-width:760px){.vid{grid-template-columns:1fr minmax(300px,360px);gap:clamp(32px,6vw,88px)}}
+</style>
+<section class="vid wrap" id="video">
+  <div>
+    <h2>¿Ya no sientes tu perfume?</h2>
+    <p>Quizá sigue ahí y tu nariz se acostumbró. Mira en 25 segundos cómo sacarle más provecho, con Gentleman de Givenchy.</p>
+    <div class="cta"><button class="add" id="vidAdd" data-id="gentleman">Agregar Gentleman al pedido</button></div>
+  </div>
+  <video controls playsinline preload="none" poster="img/anuncio-gentleman.jpg" aria-label="Video: consejos para usar tu perfume, con Gentleman de Givenchy"><source src="img/anuncio-gentleman.mp4" type="video/mp4"></video>
+</section>
+
+<style>
 .cat{padding-block:clamp(40px,6vw,80px)}
 .cat header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .cat h2{font-size:clamp(32px,4vw,48px)}
@@ -309,7 +328,7 @@ function render(){
     const msg='Hola Pepe le Pew, quiero reservar:\n'+ids.map(id=>{const p=byId(id);return `• ${cart[id]} x ${p.house} ${p.name}${p.ml?' '+p.ml+' ml':''}${p.sintapa?' (sin tapa)':''} — S/ ${p.price*cart[id]}`}).join('\n')+`\nTotal: S/ ${t}`;
     send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);send.setAttribute('aria-disabled','false');
   }else{send.href='#';send.setAttribute('aria-disabled','true')}
-  document.querySelectorAll('.add').forEach(b=>{const p=byId(b.dataset.id);const full=(cart[p.id]||0)>=p.stock;b.disabled=full;b.textContent=full?'Reservado':'Reservar'});
+  document.querySelectorAll('.add').forEach(b=>{const p=byId(b.dataset.id);if(!p||p.sold){b.hidden=true;return}const full=(cart[p.id]||0)>=p.stock;b.disabled=full;b.textContent=full?'Reservado':b.id==='vidAdd'?`Reservar Gentleman, S/ ${p.price}`:'Reservar'});
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('.add');
@@ -323,6 +342,7 @@ document.getElementById('shade').onclick=()=>drawer.classList.remove('open');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer.classList.remove('open')});
 render();
 }
+
 </script>
 </body>
 </html>
