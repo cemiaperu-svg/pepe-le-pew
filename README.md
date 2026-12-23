@@ -29,6 +29,8 @@ Todo se edita en `index.html`, desde GitHub (botón del lápiz ✏️ → **Comm
 ### Cambiar el video
 Está en la sección `id="video"` de `index.html`. Reemplaza `img/anuncio-gentleman.mp4` (video vertical) y `img/anuncio-gentleman.jpg` (portada) por archivos con el mismo nombre.
 
+El video de mujer está en la sección `id="video-ella"` y usa `img/anuncio-mujer.mp4` y `img/anuncio-mujer.jpg`. Muestra precios: si cambias alguno de esos seis perfumes, reemplaza el video.
+
 ### Logo animado y vista previa del link
 - `img/logo-animado.webp`: animación al inicio de la página.
 - `img/og-logo.jpg`: imagen que sale al compartir el link. Para volver a la de frascos y precios, cambia `og-logo.jpg` por `og.jpg` en las etiquetas `og:image` y `twitter:image` de `index.html`.

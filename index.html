@@ -118,7 +118,7 @@ a{color:inherit}
   <div>
     <h2>¿Ya no sientes tu perfume?</h2>
     <p>Quizá sigue ahí y tu nariz se acostumbró. Mira en 25 segundos cómo sacarle más provecho, con Gentleman de Givenchy.</p>
-    <div class="cta"><button class="add" id="vidAdd" data-id="gentleman">Agregar Gentleman al pedido</button></div>
+    <div class="cta"><button class="add" id="vidAdd" data-id="gentleman" data-lbl="Gentleman">Agregar Gentleman al pedido</button></div>
   </div>
   <video controls playsinline preload="none" poster="img/anuncio-gentleman.jpg" aria-label="Video: consejos para usar tu perfume, con Gentleman de Givenchy"><source src="img/anuncio-gentleman.mp4" type="video/mp4"></video>
 </section>
@@ -185,6 +185,14 @@ a{color:inherit}
 <section class="cat wrap" id="hombre">
   <header><div><h2>Para él</h2><p>Amaderados y especiados de las casas más buscadas, para el hombre que deja presencia.</p></div></header>
   <div class="grid" id="g-hombre"></div>
+</section>
+<section class="vid wrap" id="video-ella" style="padding-top:0;padding-bottom:clamp(40px,6vw,80px)">
+  <div>
+    <h2>Crema primero, perfume después</h2>
+    <p>En piel hidratada, el aroma se evapora más lento. Míralo en 32 segundos y conoce seis fragancias para ella: Irresistible, Good Girl, Libre Intense, Chance Eau Tendre, Bright Crystal y Her.</p>
+    <div class="cta"><button class="add" data-id="irr" data-lbl="Irresistible">Reservar Irresistible</button><a class="btn her" href="#mujer">Ver colección para ella</a></div>
+  </div>
+  <video controls playsinline preload="none" poster="img/anuncio-mujer.jpg" aria-label="Video: cómo usar crema antes del perfume y seis fragancias para ella"><source src="img/anuncio-mujer.mp4" type="video/mp4"></video>
 </section>
 <section class="cat wrap" id="mujer" style="padding-top:0">
   <header><div><h2>Para ella</h2><p>Florales y gourmand de las grandes maisons, de la mañana a la noche.</p></div></header>
@@ -335,7 +343,7 @@ function render(){
     const msg='Hola Pepe le Pew, quiero reservar:\n'+ids.map(id=>{const p=byId(id);return `• ${cart[id]} x ${p.house} ${p.name}${p.ml?' '+p.ml+' ml':''}${p.sintapa?' (sin tapa)':''} — S/ ${p.price*cart[id]}`}).join('\n')+`\nTotal: S/ ${t}`;
     send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);send.setAttribute('aria-disabled','false');
   }else{send.href='#';send.setAttribute('aria-disabled','true')}
-  document.querySelectorAll('.add').forEach(b=>{const p=byId(b.dataset.id);if(!p||p.sold){b.hidden=true;return}const full=(cart[p.id]||0)>=p.stock;b.disabled=full;b.textContent=full?'Reservado':b.id==='vidAdd'?`Reservar Gentleman, S/ ${p.price}`:'Reservar'});
+  document.querySelectorAll('.add').forEach(b=>{const p=byId(b.dataset.id);if(!p||p.sold){b.hidden=true;return}const full=(cart[p.id]||0)>=p.stock;b.disabled=full;b.textContent=full?'Reservado':b.dataset.lbl?`Reservar ${b.dataset.lbl}, S/ ${p.price}`:'Reservar'});
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('.add');
